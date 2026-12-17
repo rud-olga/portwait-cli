@@ -1,0 +1,10 @@
+[project]
+name = "portwait-cli"
+version = "0.1.0"
+description = "Wait until a TCP port accepts connections with capped backoff."
+authors = [{ name = "Claire Bishop" }]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+portwait = "portwait.cli:main"
