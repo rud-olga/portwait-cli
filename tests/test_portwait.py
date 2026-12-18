@@ -121,6 +121,22 @@ class CliTest(unittest.TestCase):
         payload = json.loads(buffer.getvalue())
         self.assertTrue(payload["ok"])
 
+    def test_timeout_report_exit_code(self):
+        buffer = io.StringIO()
+        with mock.patch("portwait.cli.probe", return_value=False):
+            with redirect_stdout(buffer):
+                code = main(["127.0.0.1:9", "--timeout", "0.2", "--interval", "0.1"])
+        self.assertEqual(code, 1)
+        self.assertIn("closed", buffer.getvalue())
+
+    def test_quiet_suppresses_output(self):
+        buffer = io.StringIO()
+        with mock.patch("portwait.cli.probe", return_value=True):
+            with redirect_stdout(buffer):
+                code = main(["127.0.0.1:9", "--quiet"])
+        self.assertEqual(code, 0)
+        self.assertEqual(buffer.getvalue(), "")
+
 
 if __name__ == "__main__":
     unittest.main()
